@@ -1,0 +1,65 @@
+
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var searchText = ""
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+
+                HStack {
+                    Button("Изменить") {}
+
+                    Spacer()
+
+                    Text("PnutMessenger")
+                        .font(.headline)
+                        .fontWeight(.bold)
+
+                    Spacer()
+
+                    Button(action: {}) {
+                        Image(systemName: "square.and.pencil")
+                            .font(.title2)
+                    }
+                }
+                .padding()
+
+                HStack {
+                    Image(systemName: "magnifyingglass")
+                        .foregroundStyle(.gray)
+
+                    TextField("Поиск", text: $searchText)
+                }
+                .padding(10)
+                .background(Color(.systemGray6))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .padding(.horizontal)
+
+                Spacer()
+
+                Image(systemName: "bubble.left.and.bubble.right.fill")
+                    .font(.system(size: 55))
+                    .foregroundStyle(.blue)
+
+                Text("Добро пожаловать!")
+                    .font(.title2)
+                    .bold()
+                    .padding(.top, 12)
+
+                Text("Твои сообщения появятся здесь")
+                    .foregroundStyle(.secondary)
+                    .padding(.top, 5)
+
+                Spacer()
+            }
+            .toolbar(.hidden, for: .navigationBar)
+        }
+    }
+}
+
+#Preview {
+    ContentView()
+}
