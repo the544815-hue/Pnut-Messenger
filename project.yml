@@ -1,0 +1,26 @@
+
+name: PnutMessenger
+
+options:
+  bundleIdPrefix: com.pnutnini
+
+settings:
+  base:
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    SWIFT_VERSION: "5.0"
+
+targets:
+  PnutMessenger:
+    type: application
+    platform: iOS
+
+    sources:
+      - Sources
+
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pnutnini.PnutMessenger
+        PRODUCT_NAME: PnutMessenger
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: PnutMessenger
