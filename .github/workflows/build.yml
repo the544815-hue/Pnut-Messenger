@@ -1,0 +1,46 @@
+
+name: PnutMessenger Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build iOS App
+    runs-on: macos-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build iOS app
+        run: |
+          xcodebuild \
+            -project PnutMessenger.xcodeproj \
+            -scheme PnutMessenger \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package app
+        run: |
+          cd build/Build/Products/Debug-iphonesimulator
+          zip -r PnutMessenger.zip PnutMessenger.app
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: PnutMessenger-Build
+          path: build/Build/Products/Debug-iphonesimulator/PnutMessenger.zip
+          retention-days: 14
